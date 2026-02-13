@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Untuk Kamu, Selamanya 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+  <style>
+ :root {
+  --hotPink:#e5006d;
+  --fuchsia:#c1005a;
+  --deepWine:#8b003f;
+  --lightGlow:#ff4f9a;
+  --glass: rgba(255,255,255,.88);
+  --text-dark:#4a0030;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text-dark);
+  background:
+    radial-gradient(circle at 20% 20%, var(--lightGlow), transparent 40%),
+    radial-gradient(circle at 80% 80%, var(--deepWine), transparent 45%),
+    linear-gradient(135deg, var(--hotPink), var(--fuchsia));
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Subtle vignette */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0,0,0,.25));
+  pointer-events:none;
+}
+
+/* Floating Soft Hearts */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  z-index: 999;
+  pointer-events: none;
+  animation: floatUp 7s linear infinite;
+  color: rgba(255,255,255,.6);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+}
+
+/* Modern Glass Card */
+.modern-card {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  box-shadow: 
+    0 20px 50px rgba(139,0,63,.4),
+    inset 0 1px 0 rgba(255,255,255,.4);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.modern-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 
+    0 30px 70px rgba(139,0,63,.6),
+    inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+h1, h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--deepWine), var(--hotPink));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Media Styling */
+.img-frame {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.6s ease;
+}
+
+.img-frame:hover{
+  transform: scale(1.03);
+}
+
+/* Button */
+.btn-romance {
+  background: linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  transition: .3s;
+  box-shadow: 
+    0 10px 30px rgba(139,0,63,.5),
+    inset 0 2px 6px rgba(255,255,255,.25);
+}
+
+.btn-romance:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 
+    0 20px 50px rgba(139,0,63,.7);
+  color: white;
+}
+
+/* Gallery */
+.gallery-box img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: .4s;
+}
+
+.gallery-box img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+
+footer {
+  padding: 60px 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,.7);
+}
+
+.accent-text {
+  color: var(--hotPink);
+  font-style: italic;
+}
+.story-section{
+  padding:120px 0;
+}
+
+.story-card{
+  background:rgba(255,255,255,.92);
+  border-radius:40px;
+  box-shadow:
+    0 30px 80px rgba(139,0,63,.35),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  backdrop-filter: blur(18px);
+  transition:.4s ease;
+}
+
+.story-card:hover{
+  transform:translateY(-6px);
+  box-shadow:
+    0 40px 100px rgba(139,0,63,.5);
+}
+.feature-card{
+  border-radius:30px;
+  overflow:hidden;
+  transition:.4s ease;
+}
+
+.feature-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 70px rgba(139,0,63,.5);
+}
+
+/* Image */
+.feature-img{
+  height:180px;
+  overflow:hidden;
+  position:relative;
+}
+
+.feature-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s ease;
+}
+
+.feature-card:hover .feature-img img{
+  transform:scale(1.1);
+}
+
+/* Subtle pink overlay */
+.feature-img::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom, rgba(229,0,109,.25), transparent);
+}
+
+.section-title-wrapper{
+  display:flex;
+  justify-content:center;
+}
+
+.section-title{
+  background:rgba(255,255,255,.92);
+  padding:18px 45px;
+  border-radius:60px;
+  font-weight:800;
+  box-shadow:
+    0 15px 40px rgba(139,0,63,.4),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  backdrop-filter:blur(10px);
+  letter-spacing:-0.5px;
+}
+.gallery-caption{
+  margin-top:14px;
+  font-size:14px;
+  font-weight:500;
+  color:#5a0030;
+  background:rgba(255,255,255,.92);
+  padding:8px 14px;
+  border-radius:20px;
+  display:inline-block;
+  box-shadow:
+    0 8px 20px rgba(139,0,63,.25);
+  transition:.3s ease;
+}
+
+.gallery-item:hover .gallery-caption{
+  transform:translateY(-4px);
+  box-shadow:
+    0 15px 35px rgba(139,0,63,.35);
+}
+
+
+.final-img{
+  width:100%;
+  max-width:300px; /* ini yang bikin dia lebih kecil */
+  aspect-ratio:1/1; /* kotak */
+  margin:0 auto; /* center */
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  background:#fff; /* biar kalau contain ada background */
+}
+
+.final-img img{
+  width:100%;
+  height:100%;
+  object-fit:contain; /* full kelihatan */
+  display:block;
+  transition:.5s ease;
+}
+@media (max-width:576px){
+  .final-img{
+    max-width:220px;
+  }
+}
+.small,
+.text-secondary,
+.gallery-caption,
+.lead {
+  color: #000 !important;
+}
+
+/* Optional: biar paragraf biasa juga lebih jelas */
+p {
+  color: #000;
+}
+/* ============================= */
+/* ROMANTIC FOOTER */
+/* ============================= */
+
+.romantic-footer{
+  padding:70px 0;
+  background:rgba(0,0,0,.35);
+  backdrop-filter: blur(10px);
+  color:white;
+  position:relative;
+}
+
+.footer-content h5{
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.footer-content p{
+  font-size:14px;
+  opacity:.9;
+}
+
+.footer-content small{
+  opacity:.7;
+}
+
+.footer-heart{
+  font-size:22px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);opacity:.8;}
+  50%{transform:scale(1.2);opacity:1;}
+  100%{transform:scale(1);opacity:.8;}
+}
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music/bestpartcut.mp3" loop></audio>
+
+<section>
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 fade-up">
+        <div class="modern-card p-4 p-md-5">
+          <img src="img/kiya2.jpg" class="img-frame mb-4" alt="Hero Image">
+          <h1 class="display-4 mb-3">Hawo, <span class="accent-text">Zaskiya dewa 19 Cintakuuu</span></h1>
+          <p class="lead mb-4 text-secondary">Aku buat web ini karena aku gabisa jalan sama kamu karena kita jauh wkwk,mudah-mudah an kamu suka ya sayang....</p>
+          <button onclick="startExperience()" class="btn-romance">
+            MULAI DAN PUTAR MUSIKNYA CIMOL🤍
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story-section">
+  <div class="container">
+    <div class="story-card p-4 p-md-5">
+      <div class="row align-items-center g-5">
+
+        <div class="col-md-6 fade-up">
+          <img src="img/rosblog2.webp" 
+               class="img-frame shadow-lg" 
+               alt="Our Story">
+        </div>
+
+        <div class="col-md-6 fade-up">
+          <h2 class="display-5 mb-4">Tentang Kita.</h2>
+          <p class="mb-4 lead">
+            Kita ketemu itu bener-bener di luar prediksi BMKG, kamu tau kan? Wkwk.
+Kita udah kenal sekitar 7 bulanan kalo ga salah, dari 24 Juli 2025 yang kebetulan juga tanggal lahir aku. Entah kenapa aku ngerasa itu kayak hadiah ulang tahun yang aku gatau...ngerti ga si wkwkw.
+
+Awalnya kita cuma temen maen doang njay. gada mikir apa". tapi pas 27 desember 2025 gw mulai memberanikan diri untuk confess sama kamu,dan juga tanggalnya aku pilih 27 karena indah aja menurut ku...
+
+Jujur, aku sama sekali gak nyangka kamu bakal jadi pacar aku. Dan sampai sekarang, itu masih menjadi hadiah ulang tahun terbaik,meskipun telat datengnya WKWKWK canda-canda.
+          </p>
+          <p class="text-secondary">
+            dari @rudegallagher
+          </p>
+        </div>
+
+      </div> <!-- tutup row -->
+    </div>   <!-- tutup story-card -->
+  </div>     <!-- tutup container -->
+</section>
+
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-10 fade-up">
+
+        <div class="section-title-wrapper mb-5">
+  <h2 class="section-title">
+     <span class="accent-text">Hal yang Berarti buatku.</span>
+  </h2>
+</div>
+
+
+        <div class="row g-4">
+
+          <!-- CERITA RANDOM -->
+          <div class="col-md-6">
+            <div class="feature-card modern-card text-start">
+
+              <div class="feature-img">
+                <img src="img/kamu2.png" alt="Cerita Random">
+              </div>
+
+              <div class="p-4">
+                <h5 class="fw-bold mb-2"> Kamu...</h5>
+                <p class="small text-secondary mb-0">
+                  udah tau lah pasti lu mah.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- MUSIK -->
+          <div class="col-md-6">
+            <div class="feature-card modern-card text-start">
+
+              <div class="feature-img">
+                <img src="img/2222.png" alt="Musik Kamu">
+              </div>
+
+              <div class="p-4">
+                <h5 class="fw-bold mb-2"> Hubungan Kita</h5>
+                <p class="small text-secondary mb-0">
+                  Hubungan ini salah satu yg terpenting juga buat aku,soalnya bagemana kita saling belajar sabar,mengerti dan belajar jadi dewasa satu sama lain.
+                  aku gamau hubungan kita cuma indah diawal doang.aku mau hubungan kita bisa awet sampai keakhir,hehehe...
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAWA -->
+          <div class="col-md-6">
+            <div class="feature-card modern-card text-start">
+
+              <div class="feature-img">
+                <img src="img/ireng.png" alt="Tawa Kamu">
+              </div>
+
+              <div class="p-4">
+                <h5 class="fw-bold mb-2"> Proses membuat web ini.</h5>
+                <p class="small text-secondary mb-0">
+                 Aku sebenarnya bingung.
+                 Waktu aku bikin web ini buat kamu, kamu malah kayak nganggap aku ga merhatiin kamu Padahal aku cuma bilang lagi nyiapin sesuatu.
+                Aku bilang ini karena pengin bikin kamu terkesan, tapi waktu dicall kamu malah ngambek" wkwk.
+                Jadinya aku malah kurang fokus huhuhu dasar nyebelin tapi sayang hehehe.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PERHATIAN -->
+          <div class="col-md-6">
+            <div class="feature-card modern-card text-start">
+
+              <div class="feature-img">
+                <img src="img/Creep.png" alt="Perhatianmu">
+              </div>
+
+              <div class="p-4">
+                <h5 class="fw-bold mb-2"> Lagu Sakral ini...</h5>
+                <p class="small text-secondary mb-0">
+                 Lagu ini jadi cara aku buat jujur ke kamu.
+                Memang bukan lagu cinta yang ceria, tapi gw selalu merasa lagu sedih lebih tulus dalam menyampaikan perasaan.
+                Creep itu spesial buatku dan mungkin karena itu, gw juga mengaitkannya sama lu kwkwk.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5">
+  <div class="container text-center gallery-box">
+
+    <!-- TITLE -->
+    <div class="section-title-wrapper mb-5 fade-up">
+      <h2 class="section-title">
+        <span class="accent-text">PAP lucu kamu💗</span>
+      </h2>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="row g-4 fade-up">
+
+      <div class="col-6 col-md-3">
+        <div class="gallery-item">
+          <img src="img/badutbogor.webp" alt="Galeri 1">
+          <p class="gallery-caption">setiap gw suka gambar ini,dia selalu bilang "iya aku kan emang badut kamu". kek apaan dah ni anak nyebelin tapi sayang njir</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="gallery-item">
+          <img src="img/gugukbogor.webp" alt="Galeri 2">
+          <p class="gallery-caption">Kalo gasalah ini pap pertama beliau dah.makanya berharga buat gw hehehe,luvv sekebon </p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="gallery-item">
+          <img src="img/pasdikampus.webp" alt="Galeri 3">
+          <p class="gallery-caption">PAP pas jadi maba lucuuuu💗</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="gallery-item">
+          <img src="img/helmbogor.webp" alt="Galeri 4">
+          <p class="gallery-caption">lucu make helm makanya aku suka💗.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="py-5">
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 fade-up">
+
+        <div class="modern-card p-4 p-md-5 final-card">
+
+          <!-- GAMBAR HEADER -->
+          <div class="final-img mb-4">
+            <img src="img/doraraaa.webp" alt="Kenangan Terakhir">
+          </div>
+
+          <h2 class="mb-4">Last...</h2>
+
+          <p class="mb-5">
+            nih coba buka 
+          </p>
+
+          <a href="surprise.html" class="btn-romance px-5">
+            PENCET 🎁
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<script>
+  // Intersection Observer for Smooth Animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("show");
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+
+  // Core Functions
+  function startExperience() {
+    const music = document.getElementById("bgMusic");
+    music.play();
+    document.getElementById("story").scrollIntoView({ behavior: "smooth" });
+    spawnHearts();
+  }
+
+  function spawnHearts() {
+    const icons = ["🤍", "✨", "💖", "🌸"];
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 600);
+  }
+</script>
+
+</body>
+</html>

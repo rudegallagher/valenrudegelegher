@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satu Hal Lagi 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root{
+  --hotPink:#e5006d;
+  --deepWine:#8b003f;
+  --fuchsia:#c1005a;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:
+    radial-gradient(circle at 30% 20%, #ff4f9a40, transparent 40%),
+    radial-gradient(circle at 80% 80%, #8b003f60, transparent 50%),
+    linear-gradient(135deg,var(--hotPink),var(--fuchsia));
+  overflow:hidden;
+}
+
+.card{
+  position:relative;
+  max-width:650px;
+  width:90%;
+  background:rgba(255,255,255,.95);
+  border-radius:35px;
+  padding:60px 35px 50px;
+  text-align:center;
+  box-shadow:0 40px 100px rgba(139,0,63,.6);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+h1{
+  font-weight:800;
+  font-size:32px;
+  margin-bottom:20px;
+  color:#8b003f;
+}
+
+p{
+  color:#000;
+  margin-bottom:15px;
+}
+
+.highlight{
+  font-weight:700;
+  font-size:18px;
+  margin:15px 0 25px;
+}
+
+.btn-romantic{
+  border:none;
+  border-radius:999px;
+  padding:14px 38px;
+  background:linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 15px 40px rgba(139,0,63,.6);
+  transition:.3s;
+}
+
+.btn-romantic:hover{
+  transform:translateY(-4px) scale(1.05);
+  color:white;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.btn-back-custom{
+  position:absolute;
+  top:20px;
+  left:20px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  color:white;
+  box-shadow:0 8px 25px rgba(139,0,63,.4);
+  transition:.3s ease;
+  font-size:18px;
+  text-decoration:none;
+}
+
+.btn-back-custom:hover{
+  transform:scale(1.08);
+  box-shadow:0 15px 35px rgba(139,0,63,.6);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- BACK BUTTON -->
+  <a href="main.html" class="btn-back-custom">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <h1>Sebelum ke Hadiah utamanya</h1>
+
+  <p>Aku cuma mau bilang ke kamu.</p>
+  <p>Terima kasih sudah bersamaku selama 7 bulan.</p>
+  <p class="highlight">Dan mau telponan hampir setiap hari hehe.</p>
+
+  <a href="surprises2.html">
+    <button class="btn-romantic">Lihat Hadiahnya 🎁</button>
+  </a>
+
+</div>
+
+</body>
+</html>

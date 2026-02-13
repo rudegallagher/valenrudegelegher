@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She’s Electric ⚡✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root{
+  --hotPink:#e5006d;
+  --fuchsia:#c1005a;
+  --deepWine:#8b003f;
+  --lightGlow:#ff4f9a;
+}
+
+/* BACKGROUND */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Quicksand',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, var(--lightGlow), transparent 40%),
+    radial-gradient(circle at 80% 80%, var(--deepWine), transparent 45%),
+    linear-gradient(135deg,var(--hotPink),var(--fuchsia));
+  background-attachment:fixed;
+  overflow:hidden;
+  animation:fadeIn 1.2s ease;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0,0,0,.35));
+  pointer-events:none;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(1.02);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* CARD */
+.card{
+  position:relative;
+  width:90%;
+  max-width:600px;
+  background:rgba(255,255,255,.95);
+  border-radius:35px;
+  padding:60px 35px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(139,0,63,.5);
+  animation:slideUp 1s ease;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:30px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,var(--deepWine),var(--hotPink));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* BACK BUTTON */
+.btn-back-custom{
+  position:absolute;
+  top:20px;
+  left:20px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  color:white;
+  box-shadow:0 10px 30px rgba(139,0,63,.5);
+  transition:.3s ease;
+  text-decoration:none;
+  font-size:18px;
+}
+
+.btn-back-custom:hover{
+  transform:scale(1.08);
+  box-shadow:0 18px 45px rgba(139,0,63,.7);
+  color:white;
+}
+
+/* TEXT FIX */
+.subtitle,
+p,
+.small,
+.text-secondary{
+  color:#000 !important;
+}
+
+.subtitle{
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* ALBUM COVER */
+.image-wrapper{
+  width:100%;
+  max-width:320px;
+  margin:30px auto;
+  aspect-ratio:1/1;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+  background:#000;
+  transition:.6s ease;
+}
+
+.image-wrapper img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.6s ease;
+}
+
+.image-wrapper:hover img{
+  transform:scale(1.05);
+}
+
+/* BUTTON */
+.music-btn{
+  border:none;
+  border-radius:999px;
+  padding:14px 32px;
+  background:linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 15px 40px rgba(139,0,63,.4);
+  transition:.3s;
+}
+
+.music-btn:hover{
+  transform:translateY(-3px) scale(1.05);
+}
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  font-size:18px;
+  animation:floatUp 6s linear infinite;
+  opacity:.6;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:.6}
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+@media(max-width:480px){
+  .image-wrapper{
+    max-width:260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- BACK BUTTON -->
+  <a href="surprises2.html" class="btn-back-custom">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <h1>Oasis – She’s Electric ⚡✨</h1>
+
+  <p class="subtitle">
+    Setiap kali aku denger lagu ini, entah kenapa selalu keinget kamu.
+    Lagu ini cerita tentang cewek yang hidupnya sederhana, nggak pasif,
+    punya ambisi, dan mimpi besar buat masa depannya.
+    <br><br>
+    Dan jujur… itu mirip banget sama kamu.
+    <br><br>
+    Semoga semua keinginan kamu tercapai.
+    Jepang, Cina, dan semua mimpi yang kamu simpan itu.
+  </p>
+
+  <div class="image-wrapper">
+    <img src="img/morning glory oasis.jpg" alt="Album Cover">
+  </div>
+
+  <audio id="audioPlayer" src="music/ele 2.mp3"></audio>
+
+  <button class="music-btn" onclick="toggleMusic()">▶️ Putar Lagu</button>
+</div>
+
+<script>
+const audioPlayer=document.getElementById("audioPlayer");
+const button=document.querySelector(".music-btn");
+
+function toggleMusic(){
+  if(audioPlayer.paused){
+    audioPlayer.play();
+    button.textContent="⏸️ Pause Lagu";
+  } else{
+    audioPlayer.pause();
+    button.textContent="▶️ Putar Lagu";
+  }
+}
+
+/* Sparkle effect */
+function createSparkle(){
+  const sparkle=document.createElement("div");
+  sparkle.className="sparkle";
+  sparkle.textContent=["✨","💫","⚡","🌸"][Math.floor(Math.random()*4)];
+  sparkle.style.left=Math.random()*100+"vw";
+  sparkle.style.fontSize=(14+Math.random()*20)+"px";
+  sparkle.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(sparkle);
+  setTimeout(()=>sparkle.remove(),6000);
+}
+setInterval(createSparkle,1000);
+</script>
+
+</body>
+</html>

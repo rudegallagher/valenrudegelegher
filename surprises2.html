@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+  --deepRose: #c9184a;
+  --softPink: #ff85a1;
+}
+
+@keyframes pageReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  margin: 0; min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at center, #fff5f7 0%, #fde2e8 100%);
+  overflow-x: hidden;
+}
+
+.card {
+  position: relative; max-width: 800px; width: 92%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  padding: 60px 30px;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(201, 24, 74, 0.1);
+  animation: pageReveal 1s ease-out forwards;
+}
+
+/* TOMBOL BACK */
+.btn-back-custom {
+  position: absolute; top: 25px; left: 25px; width: 42px; height: 42px;
+  background: white; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; color: var(--deepRose); box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  text-decoration: none; transition: all 0.3s ease; z-index: 100; border: 1px solid #fdf0f3;
+}
+
+.btn-back-custom:hover { transform: translateX(-5px); background: var(--deepRose); color: white; }
+
+.title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(35px, 9vw, 55px);
+  color: var(--deepRose); margin-bottom: 5px;
+}
+
+/* --- KONDIMEN DEKORATIF (STIKER) --- */
+.sticker {
+  position: absolute; pointer-events: none; z-index: 5;
+  filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.1)); user-select: none;
+}
+
+@keyframes stickerFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -5px) rotate(3deg); }
+}
+
+/* --- SCRAPBOOK BACKGROUND ELEMENTS --- */
+.scrapbook-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  overflow: hidden; border-radius: 40px;
+}
+
+/* Kertas Buku Bergaris (Kiri Bawah) */
+.paper-note {
+  position: absolute; bottom: -20px; left: -30px; width: 250px; height: 200px;
+  background: #fdf5e6; border: 1px solid #e0d0b0; transform: rotate(-10deg);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.05); opacity: 0.8;
+  background-image: linear-gradient(#919191 1px, transparent 1px);
+  background-size: 100% 25px; padding-top: 25px;
+}
+
+/* Pola Gingham/Kotak-kotak (Kanan Bawah) */
+.paper-gingham {
+  position: absolute; bottom: -40px; right: -50px; width: 300px; height: 250px;
+  background-color: #fff;
+  background-image: linear-gradient(90deg, rgba(201, 24, 74, 0.1) 50%, transparent 50%),
+                    linear-gradient(rgba(201, 24, 74, 0.1) 50%, transparent 50%);
+  background-size: 20px 20px; transform: rotate(15deg); opacity: 0.7;
+  clip-path: polygon(0% 15%, 20% 0%, 100% 30%, 100% 100%, 0% 100%);
+}
+
+/* --- GRID POLAROID --- */
+.grid-wrapper {
+  position: relative; margin: 50px 0; z-index: 2;
+}
+
+.grid {
+  display: flex; justify-content: center; gap: 25px; flex-wrap: wrap;
+}
+
+.slot {
+  background: white; padding: 12px 12px 40px 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer; border: 1px solid #f0f0f0; position: relative;
+}
+
+.slot img {
+  width: 180px; height: 180px; object-fit: cover;
+  image-rendering: -webkit-optimize-contrast; display: block;
+}
+
+.slot:nth-child(1) { transform: rotate(-4deg); }
+.slot:nth-child(2) { transform: rotate(2deg); margin-top: -15px; }
+.slot:nth-child(3) { transform: rotate(-3deg); }
+
+/* Tape/Washi Tape Pink */
+.slot::before {
+  content: ""; position: absolute; top: -12px; left: 50%;
+  transform: translateX(-50%); width: 70px; height: 25px;
+  background: rgba(255, 192, 203, 0.6); backdrop-filter: blur(1px);
+  border: 1px solid rgba(255,255,255,0.3); z-index: 2;
+}
+
+.slot:hover {
+  transform: scale(1.1) rotate(0deg) translateY(-10px) !important;
+  z-index: 10; box-shadow: 0 25px 50px rgba(201, 24, 74, 0.15);
+}
+
+.love-btn {
+  border: none; border-radius: 50px; padding: 16px 45px;
+  background: linear-gradient(45deg, var(--deepRose), var(--softPink));
+  color: white; font-weight: 800;
+  box-shadow: 0 10px 25px rgba(201, 24, 74, 0.3);
+  transition: all 0.4s ease; cursor: pointer; position: relative; z-index: 3;
+}
+
+.next-btn {
+  display: inline-block; text-decoration: none; margin-top: 25px;
+  padding: 12px 30px; border-radius: 50px; color: var(--deepRose);
+  border: 2px solid var(--deepRose); font-weight: 700; transition: 0.3s;
+  position: relative; z-index: 3;
+}
+
+.next-btn:hover { background: var(--deepRose); color: white; }
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+  display: none; align-items: center; justify-content: center; z-index: 9999;
+}
+.lightbox img { max-width: 90%; max-height: 80vh; border: 8px solid white; animation: zoomIn 0.3s ease; }
+
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.love { position: absolute; pointer-events: none; animation: floatUp 3s ease-out forwards; z-index: 1000; }
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music/themanwhocancut.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="scrapbook-bg">
+    <div class="paper-note"></div>
+    <div class="paper-gingham"></div>
+  </div>
+
+  <a href="surprise.html" class="btn-back-custom">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <h1 class="title">Selamat Hari Valentine ❤️</h1>
+  <p style="color: #777; position: relative; z-index: 2;">Terima kasih sudah jadi hadiah ulang tahunku yg telat wkwk</p>
+
+  <div class="grid-wrapper">
+    <span class="sticker" style="top: -40px; left: 5%; font-size: 45px; animation: stickerFloat 3s infinite;">🍒</span>
+    <span class="sticker" style="bottom: -20px; right: 10%; font-size: 50px; animation: stickerFloat 4s infinite;">🎀</span>
+    <span class="sticker" style="top: 10%; right: 2%; font-size: 35px; animation: stickerFloat 3.5s infinite;">💌</span>
+    <span class="sticker" style="bottom: 20%; left: 0%; font-size: 40px; animation: stickerFloat 4.5s infinite;">🧧</span> 
+    <span class="sticker" style="top: 40%; left: 8%; font-size: 25px; opacity: 0.7;">✨</span>
+    <span class="sticker" style="top: -10px; right: 15%; font-size: 30px; animation: stickerFloat 5s infinite;">🧸</span>
+
+    <div class="grid">
+      <div class="slot" data-img="img/hatopia.webp">
+        <img src="img/supre2.png" loading="lazy">
+      </div>
+      <div class="slot" data-img="img/lopgelpren.jpeg">
+        <img src="img/lopgelpren.jpeg" loading="lazy">
+      </div>
+      <div class="slot" data-img="img/loprude.webp">
+        <img src="img/supre3.png" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4 px-3" style="font-size: 0.95rem; position: relative; z-index: 2;">
+    Sehat-sehat dan panjang umur ya lu <b>Kiya</b>. aku mau kita tetap bersamskuy 💖
+  </p>
+
+  <button class="love-btn" onclick="sendLove()">Tekan Untuk Kejutan ✨</button>
+
+  <div id="lyricsBox" class="mt-4" style="min-height: 30px; color: var(--deepRose); font-weight: 600; position: relative; z-index: 2;"></div>
+
+  <a href="surprises3.html" id="nextPageBtn" class="next-btn" style="display:none;">
+    Lanjut ke vibes lagu kamu ⚡
+  </a>
+</div>
+
+<div class="love-container" id="loveContainer"></div>
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg">
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+const loveContainer=document.getElementById("loveContainer");
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImg");
+
+document.querySelectorAll(".slot").forEach(slot=>{
+  slot.addEventListener("click",function(){
+    lightboxImg.src=this.getAttribute("data-img");
+    lightbox.style.display="flex";
+    document.body.style.overflow="hidden";
+  });
+});
+
+lightbox.addEventListener("click", () => {
+  lightbox.style.display="none";
+  document.body.style.overflow="auto";
+});
+
+function sendLove(){
+  if(music.paused) music.play();
+  
+  setTimeout(()=>{ 
+    document.getElementById("nextPageBtn").style.display="inline-block";
+  }, 2000);
+
+  for(let i=0;i<40;i++){
+    const heart=document.createElement("div");
+    heart.className="love";
+    heart.textContent=["💖","❤️","💘","✨","🍒","🎀"][Math.floor(Math.random()*6)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.bottom="20px";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+
+  const box=document.getElementById("lyricsBox");
+  box.innerHTML="<div style='animation: pageReveal 0.8s'>How can I move on when I'm still in love with you? ❤️</div>";
+}
+</script>
+
+</body>
+</html>

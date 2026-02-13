@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --hotPink:#e5006d;
+  --fuchsia:#c1005a;
+  --deepWine:#8b003f;
+  --lightGlow:#ff4f9a;
+  --cardWhite:rgba(255,255,255,.9);
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:
+    radial-gradient(circle at 30% 30%, var(--lightGlow), transparent 40%),
+    radial-gradient(circle at 70% 70%, var(--deepWine), transparent 45%),
+    linear-gradient(135deg, var(--hotPink), var(--fuchsia));
+  overflow:hidden;
+  position:relative;
+  color:white;
+}
+
+/* glow overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at center, rgba(255,255,255,.08), transparent 60%);
+  pointer-events:none;
+}
+
+/* Card */
+.val-card{
+  background:var(--cardWhite);
+  backdrop-filter:blur(20px);
+  border-radius:28px;
+  padding:45px;
+  max-width:450px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(139,0,63,.5);
+  border:1px solid rgba(255,255,255,.9);
+  animation:fadeUp .8s ease;
+  color:#5a0030;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(25px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* Title */
+.val-title{
+  font-weight:800;
+  font-size:clamp(26px,5vw,42px);
+  background:linear-gradient(90deg,var(--deepWine),var(--hotPink));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* Button container */
+.button-group{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin-top:10px;
+}
+
+/* YES button */
+.btn-yes{
+  background:linear-gradient(135deg,var(--hotPink),var(--deepWine));
+  border:none;
+  color:white;
+  font-weight:700;
+  border-radius:50px;
+  padding:12px 34px;
+  box-shadow:
+    0 8px 20px rgba(139,0,63,.5),
+    inset 0 2px 6px rgba(255,255,255,.25);
+  transition:all .3s ease;
+}
+
+.btn-yes:hover{
+  transform:translateY(-3px) scale(1.08);
+}
+
+/* NO button */
+.btn-no{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.4);
+  color:#5a0030;
+  font-weight:600;
+  border-radius:50px;
+  padding:12px 34px;
+  backdrop-filter:blur(10px);
+  transition:all .3s ease;
+}
+
+.btn-no:hover{
+  background:rgba(255,255,255,.3);
+  transform:translateY(-2px);
+}
+
+/* Input */
+.form-control{
+  background:rgba(255,255,255,.95);
+  border:1px solid rgba(139,0,63,.4);
+  border-radius:15px;
+}
+
+.form-control:focus{
+  box-shadow:0 0 0 3px rgba(229,0,109,.3);
+  border-color:var(--hotPink);
+}
+
+/* Error text */
+.error-text{
+  color:#8b003f;
+  font-weight:600;
+  background:rgba(229,0,109,.08);
+  border:1px solid rgba(139,0,63,.3);
+  padding:10px 16px;
+  border-radius:14px;
+  animation:shake .4s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+
+/* Floating hearts */
+.floating-heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:14px;
+  color:rgba(255,255,255,.35);
+  animation:floatUp 12s linear infinite;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:.7}
+  to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="val-card">
+
+  <div class="fs-1 mb-3 text-danger">
+    <i class="bi bi-heart-fill"></i>
+  </div>
+
+  <h2 class="val-title mb-4">
+    Will You Be My Valentine? 💘
+  </h2>
+
+  <!-- YES NO -->
+  <div class="button-group" id="choiceBox">
+    <button class="btn btn-yes" onclick="showPassword()">
+      YES 🤍
+    </button>
+
+    <a href="no.html" class="btn btn-no">
+      NO 💔
+    </a>
+  </div>
+
+  <!-- PASSWORD SECTION -->
+  <div id="passwordBox" class="mt-4 d-none">
+    <p class="fw-semibold mb-3">
+      Lu harus inget sih...<br>
+      Masukin tanggal jadian kita yang 💗
+    </p>
+
+    <input type="date" id="dateInput" class="form-control text-center mb-3">
+
+    <button class="btn btn-yes w-100" onclick="checkPassword()">
+      Masuk 💌
+    </button>
+
+    <div id="errorMsg" class="error-text mt-3 d-none">
+      Masa lupa sih lu kocak 😭💀
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPassword(){
+  const choice = document.getElementById("choiceBox");
+  const passwordBox = document.getElementById("passwordBox");
+
+  choice.style.display = "none";
+  passwordBox.classList.remove("d-none");
+}
+
+function checkPassword(){
+  const input = document.getElementById("dateInput").value;
+  const correct = "2025-12-27";
+  const errorMsg = document.getElementById("errorMsg");
+
+  if(input === correct){
+    window.location.href="main.html";
+  }else{
+    errorMsg.classList.remove("d-none");
+  }
+}
+
+/* Floating hearts */
+function createHeart(){
+  const heart=document.createElement("i");
+  heart.className="bi bi-heart-fill floating-heart";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(10+Math.random()*20)+"px";
+  heart.style.animationDuration=(8+Math.random()*6)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),12000);
+}
+setInterval(createHeart,2000);
+</script>
+
+</body>
+</html>
